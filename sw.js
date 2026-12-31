@@ -1,5 +1,5 @@
 /* Mock PSL: pictures and fonts come from the phone after the first visit; the page itself is always checked for updates */
-const V = "mockpsl-43236032";
+const V = "mockpsl-066b191c";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("mockpsl-") && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => { const r = e.request, u = new URL(r.url); if (r.method !== "GET" || u.origin !== location.origin) return;
